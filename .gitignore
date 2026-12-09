@@ -5,3 +5,8 @@ node_modules
 *.tsbuildinfo
 next-env.d.ts
 backups
+
+# Env files without a leading dot (e.g. downloaded from Vercel) - never commit
+env.*
+*.env
+*.download
