@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Rye", Georgia, serif;
+  --font-type: "Special Elite", "Courier New", monospace;
+  --font-brand: "Cinzel", Georgia, serif;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #14171c;
+  --color-navy: #2c3e55;
+  --color-navy-900: #1a2536;
+  --color-navy-50: #eef1f5;
+  --color-sand: #f6f4ef;
+  --color-line: #dde2e8;
+  --color-muted: #5b6471;
+  --color-sold: #9b2c2c;
+  --color-reserved: #a16207;
+  --color-ok: #2f6b3a;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-ink font-sans antialiased; }
+  :focus-visible { outline: 2px solid var(--color-navy); outline-offset: 2px; }
+  h1, h2, h3 { text-wrap: balance; }
+}
+
+/* Base button, defined as a utility so other classes can @apply it (Tailwind v4) */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+  /* Double-ruled "stamp" box from the reference: solid outer rule + dashed inner rule */
+  .stamp-box {
+    @apply relative rounded-md border-2 border-navy bg-white;
+    box-shadow: 0 3px 0 0 var(--color-navy);
+  }
+  .stamp-box::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 2px dashed var(--color-navy);
+    border-radius: 3px;
+    pointer-events: none;
+  }
+  /* Riveted card used for goats */
+  .rivet-card {
+    @apply relative border-2 border-ink bg-white;
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+  }
+  .rivet-card > .rivet {
+    @apply absolute size-1.5 rounded-full border border-ink bg-white;
+  }
+  .btn-ink { @apply btn bg-ink text-white hover:bg-navy-900; box-shadow: 0 2px 0 0 #000; }
+  .btn-navy { @apply btn bg-navy text-white hover:bg-navy-900; }
+  .btn-outline { @apply btn border-2 border-ink bg-white text-ink hover:bg-sand; }
+  .btn-ghost-light { @apply btn border border-white/50 text-white hover:bg-white/10; }
+  .chip { @apply inline-flex items-center rounded-sm border border-ink/80 bg-white px-3 py-1.5 text-sm font-medium text-ink transition hover:bg-sand; }
+  .chip[aria-pressed="true"] { @apply bg-ink text-white hover:bg-ink; }
+  .tab-display { @apply font-display rounded-md border-2 border-navy px-4 py-2 text-base text-navy transition; }
+  .tab-display[aria-selected="true"] { @apply bg-navy text-white; }
+  .eyebrow { @apply font-type text-[13px] tracking-[0.18em] uppercase; }
+  .section { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+
+  /* CMS-rendered Markdown */
+  .prose-farm { @apply text-[17px] leading-relaxed text-ink/85; }
+  .prose-farm > * + * { @apply mt-4; }
+  .prose-farm h2 { @apply font-display mt-10 text-2xl text-ink; }
+  .prose-farm h3 { @apply font-display mt-8 text-xl text-ink; }
+  .prose-farm h4 { @apply mt-6 text-lg font-semibold text-ink; }
+  .prose-farm strong { @apply font-semibold text-ink; }
+  .prose-farm a { @apply text-navy underline underline-offset-4; }
+  .prose-farm ul { @apply list-none space-y-2 pl-0; }
+  .prose-farm ul li { @apply relative pl-6; }
+  .prose-farm ul li::before { content: "✦"; @apply absolute left-0 top-0 text-navy; }
+  .prose-farm ol { @apply list-decimal space-y-2 pl-6 marker:font-type marker:text-navy; }
+  .prose-farm blockquote { @apply border-l-4 border-navy pl-4 font-type text-ink; }
+  .prose-farm hr { @apply my-8 border-dashed border-line; }
+
+  /* Admin */
+  .field-label { @apply mb-1.5 block text-[13px] font-semibold text-ink; }
+  .field-hint { @apply mt-1 text-xs text-muted; }
+  .input { @apply w-full rounded-md border border-line bg-white px-3 py-2 text-[15px] text-ink outline-none transition placeholder:text-muted/60 focus:border-navy focus:ring-2 focus:ring-navy/15; }
+  .card { @apply rounded-lg border border-line bg-white; }
+}

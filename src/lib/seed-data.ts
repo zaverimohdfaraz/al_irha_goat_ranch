@@ -1,0 +1,308 @@
+// Initial content for Al Irha Goat Ranch.
+// `npm run seed` writes this into MongoDB once; after that everything is edited in /admin.
+// Media fields reference photos by key; the seed script turns them into Media records.
+
+export const SEED_MEDIA: { key: string; url: string; alt: string; folder: string; width: number; height: number; resourceType?: "image" | "video" }[] = [
+  { key: "mark-white", url: "/brand/mark-white.png", alt: "Al Irha Goat Ranch logo (white)", folder: "Brand", width: 790, height: 627 },
+  { key: "mark-navy", url: "/brand/mark-navy.png", alt: "Al Irha Goat Ranch logo (navy)", folder: "Brand", width: 790, height: 627 },
+  { key: "horned-saanen-rope", url: "/seed/horned-saanen-rope.jpg", alt: "Horned white goat with a red rope at Al Irha", folder: "Goats", width: 1170, height: 1291 },
+  { key: "horned-saanen-pallet", url: "/seed/horned-saanen-pallet.jpg", alt: "Horned Saanen goat on a wooden pallet", folder: "Goats", width: 866, height: 1296 },
+  { key: "saanen-red-collar", url: "/seed/saanen-red-collar.jpg", alt: "White Saanen goat with a red collar", folder: "Goats", width: 1170, height: 1393 },
+  { key: "toggenburg-shed", url: "/seed/toggenburg-shed.jpg", alt: "Brown and white goat in the ranch shed", folder: "Goats", width: 971, height: 1418 },
+  { key: "goat-resting", url: "/seed/goat-resting.jpg", alt: "Goat resting on a pallet in the breeding section", folder: "Farm", width: 1123, height: 1397 },
+  { key: "shed-goats", url: "/seed/shed-goats.jpg", alt: "Goats inside the palai shed", folder: "Farm", width: 971, height: 1342 },
+  { key: "farm-exterior", url: "/seed/farm-exterior.jpg", alt: "Al Irha Goat Ranch from the road, Tulshi village", folder: "Farm", width: 866, height: 633 },
+  { key: "charlie", url: "/seed/charlie.jpg", alt: "Charlie, a spotted goat, in the open area", folder: "Goats", width: 1170, height: 1114 },
+  // Short muted clips cut from the ranch's Instagram reels (people and app overlays cropped out)
+  { key: "clip-goats-at-posts", url: "/seed/clips/goats-at-posts-clip.mp4", alt: "Saanen goats at the tying posts", folder: "Videos", width: 720, height: 926, resourceType: "video" },
+  { key: "clip-nepali-saanen", url: "/seed/clips/nepali-saanen-clip.mp4", alt: "Large Nepali Saanen in the open yard", folder: "Videos", width: 720, height: 1188, resourceType: "video" },
+  { key: "clip-toggenburg-shed", url: "/seed/clips/toggenburg-shed-clip.mp4", alt: "Brown goats moving around the shed", folder: "Videos", width: 720, height: 1206, resourceType: "video" },
+];
+
+export const SEED_SETTINGS = {
+  siteName: "Al Irha Goat Ranch",
+  shortName: "Al Irha",
+  tagline: "Goat Palai · Specialist Saanen & Toggenburg Breeding",
+  logoLight: "mark-white",
+  logoDark: "mark-navy",
+  showWordmark: true,
+  phones: ["8652535823", "8879584828"],
+  whatsapp: "918652535823",
+  email: "",
+  address: "H.No. 80/2, At-Tulasi Village, Po-Vadvali, Pacchapur Road, Tal. Bhiwandi, near RK Goat Farm, Maharashtra 421302",
+  locationLabel: "Tulshi, Padgha · Bhiwandi, Maharashtra",
+  mapsUrl:
+    "https://maps.google.com/maps/place//data=!4m2!3m1!1s0x3be7990073d1741b:0x404186b597967afb?entry=s&sa=X&ved=2ahUKEwj4xKexx8SYAxUxSWwGHb77Gd4Q4kB6BAgjEAA&hl=en",
+  mapEmbedQuery: "Al Irha Goat Ranch, Tulasi Village, Bhiwandi, Maharashtra 421302",
+  hours: "Open 24 hours · please call before visiting",
+  instagram: "https://www.instagram.com/al_irha_goat_ranch/",
+  youtube: "https://youtu.be/Pdg8seYcUtc",
+  facebook: "",
+  footerDescription:
+    "A goat palai and breeding ranch in the Tulshi–Padgha area, specialising in Saanen and Toggenburg alongside trusted local breeds.",
+  footerNote: "Availability and prices change as goats sell. Please call or WhatsApp before visiting.",
+  enquiryTemplate: "Hi, I'm interested in {goat} listed on the Al Irha Goat Ranch website.",
+  siteUrl: "",
+  geoLat: null as number | null, // fill in from Google Maps only once verified
+  geoLng: null as number | null,
+  openingHoursSpec: "Mo-Su 00:00-23:59", // Google listing shows "Open 24 hours"
+  seoDefaultTitle: "Al Irha Goat Ranch — Goat Palai & Saanen, Toggenburg Breeding, Padgha",
+  seoDefaultDescription:
+    "Al Irha Goat Ranch in Tulshi, Padgha (Bhiwandi) offers monthly goat palai (boarding), Saanen and Toggenburg breeding, and livestock trading.",
+  seoKeywords: "goat palai, goat boarding, Saanen goat, Toggenburg goat, goat farm Padgha, Bhiwandi goat farm, Al Irha",
+  ogImage: "horned-saanen-pallet",
+};
+
+export const SEED_HOME = {
+  heroEyebrow: "Tulshi · Padgha · Maharashtra",
+  heroTitle: "Al Irha Goat Ranch",
+  heroTagline: "Goat Palai & Breeding",
+  heroIntro:
+    "Trusted monthly goat palai near Padgha — and specialist breeding of Saanen and Toggenburg.",
+  heroImage: "horned-saanen-pallet",
+  heroVideo: null,
+  ctaLabel: "See our goats",
+  ctaHref: "#goats",
+  showStats: true,
+  showIntro: true,
+  introHeading: "Exotic lines, boarded and bred with care",
+  introBody:
+    "Al Irha is a working ranch in Tulasi village on the Padgha side of Bhiwandi. We board goats on monthly **palai**, run a dedicated **breeding** section for Saanen and Toggenburg, and trade quality stock — with an open play area where the goats move freely.",
+  introHighlights: [
+    { label: "Speciality", value: "Saanen & Toggenburg" },
+    { label: "Palai", value: "Monthly goat boarding" },
+    { label: "Setup", value: "Breeding & palai sections, open play area" },
+    { label: "Location", value: "Tulshi, Padgha – Bhiwandi" },
+  ],
+  showGoats: true,
+  goatsHeading: "Goats at the ranch",
+  goatsNote: "Prices and availability change as goats sell. Please call or WhatsApp before visiting.",
+};
+
+export const SEED_BREEDS = [
+  {
+    name: "Saanen",
+    slug: "saanen",
+    origin: "Saanen valley, Switzerland",
+    shortDescription: "Large, calm, all-white exotic goat — one of the two lines Al Irha specialises in breeding.",
+    content:
+      "The Saanen is a Swiss breed known for its pure white coat, large frame and calm temperament. It is one of the most recognised exotic goats in India and is prized for its size and presence.\n\n## Saanen at Al Irha\n\nSaanen is one of the ranch's core breeding lines. Bucks and does are kept in the dedicated breeding section, and kids from our lines are available from time to time.\n\n- Pure and cross lines, depending on what is available\n- Breeding arrangements discussed case by case\n- Visit the ranch to see the stock in person",
+    isSpeciality: true,
+    availability: "available" as const,
+    traits: [
+      { label: "Coat", value: "White / cream" },
+      { label: "Build", value: "Large frame" },
+      { label: "Temperament", value: "Calm, easy to handle" },
+    ],
+    image: "horned-saanen-rope",
+    gallery: [],
+    status: "published" as const,
+    displayOrder: 1,
+  },
+  {
+    name: "Toggenburg",
+    slug: "toggenburg",
+    origin: "Toggenburg valley, Switzerland",
+    shortDescription: "Brown Swiss goat with white facial stripes and legs — Al Irha's second speciality line.",
+    content:
+      "The Toggenburg comes from the Toggenburg valley in Switzerland and is one of the oldest known goat breeds. It is easy to recognise: a brown coat with white stripes down the face, white ears and white lower legs.\n\n## Toggenburg at Al Irha\n\nAlongside Saanen, Toggenburg is a focus of the ranch's breeding setup. Ask us about current stock and upcoming kids.",
+    isSpeciality: true,
+    availability: "available" as const,
+    traits: [
+      { label: "Coat", value: "Brown with white face stripes" },
+      { label: "Build", value: "Medium, sturdy" },
+      { label: "Temperament", value: "Alert, active" },
+    ],
+    image: "toggenburg-shed",
+    gallery: [],
+    status: "published" as const,
+    displayOrder: 2,
+  },
+  {
+    name: "Kota",
+    slug: "kota",
+    origin: "Rajasthan, India",
+    shortDescription: "Tall, hardy Rajasthani breed, available at the ranch from time to time.",
+    content: "Kota goats are a tall, hardy breed from Rajasthan. Al Irha works with Kota stock occasionally — contact us to ask what is available.",
+    isSpeciality: false,
+    availability: "on-request" as const,
+    traits: [],
+    image: null,
+    gallery: [],
+    status: "published" as const,
+    displayOrder: 3,
+  },
+  {
+    name: "Barbari",
+    slug: "barbari",
+    origin: "North India",
+    shortDescription: "Compact, spotted local breed that adapts well to stall-fed farming.",
+    content: "Barbari is a compact local breed, often white with brown spots, well suited to stall-fed setups. Availability varies — please ask.",
+    isSpeciality: false,
+    availability: "on-request" as const,
+    traits: [],
+    image: null,
+    gallery: [],
+    status: "published" as const,
+    displayOrder: 4,
+  },
+  {
+    name: "Kashmiri",
+    slug: "kashmiri",
+    origin: "Jammu & Kashmir, India",
+    shortDescription: "Hardy hill goat, handled at the ranch on request.",
+    content: "Kashmiri goats are hardy hill goats. Al Irha handles them on request — contact us for current availability.",
+    isSpeciality: false,
+    availability: "on-request" as const,
+    traits: [],
+    image: null,
+    gallery: [],
+    status: "published" as const,
+    displayOrder: 5,
+  },
+];
+
+export const SEED_SERVICES = [
+  {
+    title: "Goat Palai",
+    slug: "palai",
+    shortDescription: "Monthly goat boarding with daily feeding, care and a safe shed — so your goat is looked after until you need it.",
+    content:
+      "**Palai** is monthly goat boarding. You bring your goat to the ranch, and we take care of it every day — feeding, water, cleaning and keeping an eye on its health — until you take it home.\n\n## How it works\n\n1. Call or WhatsApp us to check space\n2. Visit the ranch and drop off your goat\n3. Pay the monthly palai charge\n4. Visit any time, or ask us for photos and updates\n\n## Facilities\n\nThe ranch has a dedicated palai section inside the shed, individual tying points and an open area where goats can move around.",
+    features: [
+      "Daily feeding, water and cleaning",
+      "Dedicated palai section in the shed",
+      "Open area for the goats to move",
+      "Visit your goat any time",
+      "Special palai options for breeding goats",
+    ],
+    showPricing: false,
+    priceFrom: 2500,
+    priceTo: 3000,
+    priceUnit: "per month",
+    priceNote: "Special palai and breeding arrangements are priced separately.",
+    faqs: [
+      { question: "What is goat palai?", answer: "Palai is monthly goat boarding: you leave your goat at the ranch and it is fed, watered, cleaned and looked after every day until you take it back." },
+      { question: "How much does palai cost at Al Irha?", answer: "Charges depend on the goat and the arrangement, and special palai for breeding goats is priced separately. Call or WhatsApp for current rates." },
+      { question: "How do I book palai space?", answer: "Call or WhatsApp the ranch to check space, then visit to drop off your goat. Contact details are on the [Contact page](/contact)." },
+    ],
+    image: "shed-goats",
+    gallery: [],
+    status: "published" as const,
+    displayOrder: 1,
+  },
+  {
+    title: "Breeding",
+    slug: "breeding",
+    shortDescription: "A dedicated breeding section for Saanen and Toggenburg lines, with kids available from time to time.",
+    content:
+      "Al Irha runs a dedicated breeding section focused on **Saanen** and **Toggenburg**. Breeding stock is kept separately from palai goats so it can be managed and monitored properly.\n\n## What we offer\n\n- Saanen and Toggenburg breeding lines\n- Kids from our lines, when available\n- Breeding arrangements discussed case by case\n\nAvailability changes through the year — call or WhatsApp to ask what is ready.",
+    features: ["Saanen & Toggenburg lines", "Separate breeding section", "Kids available from time to time", "Visit to see the stock"],
+    faqs: [
+      { question: "Does Al Irha provide breeding services?", answer: "Yes. The ranch has a dedicated breeding section for Saanen and Toggenburg. Breeding arrangements are discussed case by case — call or WhatsApp to ask." },
+    ],
+    showPricing: false,
+    priceFrom: null,
+    priceTo: null,
+    priceUnit: "",
+    priceNote: "",
+    image: "goat-resting",
+    gallery: [],
+    status: "published" as const,
+    displayOrder: 2,
+  },
+  {
+    title: "Livestock Trading",
+    slug: "trading",
+    shortDescription: "Buying and selling exotic and local goats — every goat on the website can be seen at the ranch.",
+    content:
+      "Al Irha buys and sells exotic and local goats. Every goat listed on the home page can be seen in person at the ranch before you decide.\n\nPrices and availability change as goats sell, so please call or WhatsApp before visiting.",
+    features: ["Exotic and local breeds", "See every goat in person", "Honest, direct dealing"],
+    showPricing: false,
+    priceFrom: null,
+    priceTo: null,
+    priceUnit: "",
+    priceNote: "",
+    image: null,
+    gallery: [],
+    status: "published" as const,
+    displayOrder: 3,
+  },
+];
+
+export const SEED_PAGES = [
+  {
+    title: "About Al Irha",
+    slug: "about-us",
+    eyebrow: "Our ranch",
+    shortDescription: "A goat palai and breeding ranch in Tulasi village, on the Padgha side of Bhiwandi.",
+    content:
+      "Al Irha Goat Ranch — also known as Al Irha Goat Farm — is a working ranch in Tulasi village near Padgha, Bhiwandi. It brings together three things under one roof: monthly [goat palai](/palai), a [breeding](/breeding) setup for exotic lines, and livestock trading.\n\n## Our speciality\n\nThe ranch focuses on two Swiss breeds, [Saanen](/breeds/saanen) and [Toggenburg](/breeds/toggenburg), and also works with local and regional breeds such as Kota, Barbari and Kashmiri. See all [breeds](/breeds).\n\n## The setup\n\n- Around 50 cages\n- Separate breeding and palai sections\n- An open play area where goats can move freely\n\n## Visit us\n\nThe ranch is open around the clock, but please call or WhatsApp before you come so someone is ready to show you around — details on the [Contact page](/contact).",
+    highlights: [
+      { label: "Services", value: "Palai · Breeding · Trading" },
+      { label: "Speciality", value: "Saanen & Toggenburg" },
+      { label: "Location", value: "Tulshi, Padgha – Bhiwandi" },
+    ],
+    coverImage: "farm-exterior",
+    images: [],
+    videos: [],
+    youtubeUrl: "",
+    faqs: [
+      { question: "What is Al Irha Goat Ranch?", answer: "Al Irha Goat Ranch (also called Al Irha Goat Farm) is a goat palai, breeding and livestock trading ranch in Tulasi village near Padgha, Bhiwandi, Maharashtra. It specialises in Saanen and Toggenburg goats." },
+      { question: "Where is Al Irha Goat Ranch located?", answer: "H.No. 80/2, At-Tulasi Village, Po-Vadvali, Pacchapur Road, Tal. Bhiwandi, near RK Goat Farm, Maharashtra 421302 — in the Tulshi / Padgha area. See the [Contact page](/contact) for the Google Maps link." },
+      { question: "Which goat breeds does Al Irha work with?", answer: "Saanen and Toggenburg are the ranch's speciality. It also works with local and regional breeds such as Kota, Barbari and Kashmiri. Availability changes, so see [Breeds](/breeds) or ask us." },
+      { question: "Can I visit the farm?", answer: "Yes. The ranch is listed as open 24 hours, but please call or WhatsApp before you come so someone is ready to show you around." },
+    ],
+    showInNav: false,
+    showInFooter: false,
+    status: "published" as const,
+    displayOrder: 1,
+  },
+];
+
+export const SEED_GOATS = [
+  {
+    tag: "1",
+    name: "",
+    breed: "saanen",
+    sex: "male" as const,
+    saleStatus: "available" as const,
+    price: null,
+    showPrice: false,
+    images: ["saanen-red-collar"],
+    video: null,
+    details: [],
+    notes: "White Saanen at the ranch. Call or WhatsApp for age, weight and price.",
+    status: "published" as const,
+    displayOrder: 1,
+  },
+  {
+    tag: "2",
+    name: "Charlie",
+    breed: null,
+    sex: "male" as const,
+    saleStatus: "available" as const,
+    price: null,
+    showPrice: false,
+    images: ["charlie"],
+    video: null,
+    details: [],
+    notes: "New entry at the ranch.",
+    status: "published" as const,
+    displayOrder: 2,
+  },
+];
+
+export const SEED_GALLERY = [
+  { media: "clip-goats-at-posts", caption: "Morning at the posts", category: "Videos" },
+  { media: "horned-saanen-pallet", caption: "Saanen in the breeding section", category: "Goats" },
+  { media: "horned-saanen-rope", caption: "Horned Saanen", category: "Goats" },
+  { media: "clip-nepali-saanen", caption: "Nepali Saanen in the yard", category: "Videos" },
+  { media: "toggenburg-shed", caption: "Inside the shed", category: "Goats" },
+  { media: "shed-goats", caption: "Palai section", category: "Farm" },
+  { media: "clip-toggenburg-shed", caption: "In the shed", category: "Videos" },
+  { media: "goat-resting", caption: "Resting on the pallets", category: "Farm" },
+  { media: "saanen-red-collar", caption: "Saanen", category: "Goats" },
+  { media: "charlie", caption: "Charlie — new entry", category: "Goats" },
+  { media: "farm-exterior", caption: "The ranch, Tulasi village", category: "Farm" },
+].map((g, i) => ({ youtubeUrl: "", status: "published" as const, displayOrder: i + 1, ...g }));
