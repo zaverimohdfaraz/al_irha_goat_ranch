@@ -292,7 +292,7 @@ export function ResourceList<T extends AnyObj & { _id: string; status?: string }
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
         <label className="relative flex-1">
           <span className="sr-only">Search</span>
-          <IconSearch className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+          <IconSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search…" className="input pl-9" />
         </label>
         <Segmented label="" value={status} onChange={setStatus} options={[{ value: "all", label: "All" }, { value: "published", label: "Published" }, { value: "draft", label: "Drafts" }, { value: "trash", label: "Trash" }]} />

@@ -136,7 +136,7 @@ export function MediaLibrary() {
         </select>
         <label className="relative flex-1">
           <span className="sr-only">Search files</span>
-          <IconSearch className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+          <IconSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search file name or description" className="input pl-9" />
         </label>
       </div>
