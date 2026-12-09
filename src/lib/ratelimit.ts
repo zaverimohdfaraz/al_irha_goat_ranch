@@ -16,7 +16,7 @@ export async function rateLimit(key: string, limit: number, windowSeconds: numbe
         },
       },
     ],
-    { upsert: true, new: true }
+    { upsert: true, new: true, updatePipeline: true } // Mongoose 9 requires opting in to pipeline updates
   ).lean();
   const count = doc?.count ?? 1;
   return { ok: count <= limit, remaining: Math.max(0, limit - count), resetAt: doc?.expiresAt ?? now };
