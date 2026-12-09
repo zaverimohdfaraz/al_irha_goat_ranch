@@ -1,6 +1,8 @@
 import "server-only";
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { connectDB, isDbConfigured } from "./db";
+import { SITE_TAG } from "./revalidate";
 import { resources, singletons } from "./resources";
 import * as seed from "./seed-data";
 import type { BreedDTO, GalleryDTO, GoatDTO, HomeDTO, MediaDTO, PageDTO, ServiceDTO, SettingsDTO } from "./types";
@@ -70,21 +72,37 @@ async function single<T>(key: keyof typeof singletons, fallback: T): Promise<T> 
 const db = isDbConfigured();
 const noMedia = { logoLight: null, logoDark: null, ogImage: null };
 
+// Database reads go through the Next.js data cache, so pages (rendered per request, never at build time)
+// don't hit MongoDB on every visit. refreshSite() clears the tag on any CMS change; 1h is a safety net.
+const cached = <A extends unknown[], T>(name: string, fn: (...args: A) => Promise<T>) =>
+  unstable_cache(fn, ["public-v1", name], { tags: [SITE_TAG], revalidate: 3600 });
+
+const dbSettings = cached("settings", () => single<SettingsDTO>("settings", { ...seed.SEED_SETTINGS, ...noMedia } as SettingsDTO));
+const dbHome = cached("home", () => single<HomeDTO>("home", { ...seed.SEED_HOME, heroImage: null, heroVideo: null } as HomeDTO));
+const dbGoats = cached("goats", () => list<GoatDTO>("goats"));
+const dbBreeds = cached("breeds", () => list<BreedDTO>("breeds"));
+const dbBreed = cached("breed", (slug: string) => one<BreedDTO>("breeds", { slug }));
+const dbServices = cached("services", () => list<ServiceDTO>("services"));
+const dbService = cached("service", (slug: string) => one<ServiceDTO>("services", { slug }));
+const dbPages = cached("pages", () => list<PageDTO>("pages"));
+const dbPage = cached("page", (slug: string) => one<PageDTO>("pages", { slug }));
+const dbGallery = cached("gallery", () => list<GalleryDTO>("gallery"));
+
 export const getSettings = cache(async (): Promise<SettingsDTO> =>
-  db ? single<SettingsDTO>("settings", { ...seed.SEED_SETTINGS, ...noMedia } as SettingsDTO) : demo.settings
+  db ? dbSettings() : demo.settings
 );
 export const getHome = cache(async (): Promise<HomeDTO> =>
-  db ? single<HomeDTO>("home", { ...seed.SEED_HOME, heroImage: null, heroVideo: null } as HomeDTO) : demo.home
+  db ? dbHome() : demo.home
 );
-export const getGoats = cache(async (): Promise<GoatDTO[]> => (db ? list<GoatDTO>("goats") : demo.goats));
-export const getBreeds = cache(async (): Promise<BreedDTO[]> => (db ? list<BreedDTO>("breeds") : demo.breeds));
-export const getBreed = cache(async (slug: string) => (db ? one<BreedDTO>("breeds", { slug }) : demo.breeds.find((b) => b.slug === slug) ?? null));
-export const getServices = cache(async (): Promise<ServiceDTO[]> => (db ? list<ServiceDTO>("services") : demo.services));
-export const getService = cache(async (slug: string) => (db ? one<ServiceDTO>("services", { slug }) : demo.services.find((s) => s.slug === slug) ?? null));
-export const getPages = cache(async (): Promise<PageDTO[]> => (db ? list<PageDTO>("pages") : demo.pages));
-export const getPage = cache(async (slug: string) => (db ? one<PageDTO>("pages", { slug }) : demo.pages.find((p) => p.slug === slug) ?? null));
+export const getGoats = cache(async (): Promise<GoatDTO[]> => (db ? dbGoats() : demo.goats));
+export const getBreeds = cache(async (): Promise<BreedDTO[]> => (db ? dbBreeds() : demo.breeds));
+export const getBreed = cache(async (slug: string) => (db ? dbBreed(slug) : demo.breeds.find((b) => b.slug === slug) ?? null));
+export const getServices = cache(async (): Promise<ServiceDTO[]> => (db ? dbServices() : demo.services));
+export const getService = cache(async (slug: string) => (db ? dbService(slug) : demo.services.find((s) => s.slug === slug) ?? null));
+export const getPages = cache(async (): Promise<PageDTO[]> => (db ? dbPages() : demo.pages));
+export const getPage = cache(async (slug: string) => (db ? dbPage(slug) : demo.pages.find((p) => p.slug === slug) ?? null));
 export const getGallery = cache(async (): Promise<GalleryDTO[]> =>
-  (db ? await list<GalleryDTO>("gallery") : demo.gallery).filter((g) => g.media || g.youtubeUrl)
+  (db ? await dbGallery() : demo.gallery).filter((g) => g.media || g.youtubeUrl)
 );
 
 export const isPreviewMode = () => !db;

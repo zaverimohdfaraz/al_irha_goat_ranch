@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { connection } from "next/server";
 import "@fontsource/rye/400.css";
 import "@fontsource/special-elite/400.css";
 import "@fontsource/cinzel/400.css";
@@ -22,7 +23,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = { themeColor: "#1a2536", width: "device-width", initialScale: 1 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Render pages per request instead of during `next build`, so a deploy never depends on reaching
+  // MongoDB. Database reads are still cached (lib/queries.ts), so this stays fast.
+  await connection();
   return (
     <html lang="en">
       <body>{children}</body>

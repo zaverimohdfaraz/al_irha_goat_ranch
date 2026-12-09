@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
+import { connection } from "next/server";
 import { getBreeds, getGallery, getPages, getServices, getSettings, getHome } from "@/lib/queries";
 import { absolute, siteUrl } from "@/lib/seo";
 
-export const revalidate = 3600; // also refreshed instantly by any CMS change
-
 // Only published, non-trashed, indexable pages. Canonical overrides are left out (their canonical lives elsewhere).
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await connection(); // build at request time, not during `next build` (data is cached in lib/queries.ts)
   const [settings, pages, services, breeds, gallery, home] = await Promise.all([getSettings(), getPages(), getServices(), getBreeds(), getGallery(), getHome()]);
   const base = siteUrl(settings);
   const date = (d?: string) => (d ? new Date(d) : undefined);

@@ -12,12 +12,6 @@ import { AVAILABILITY_LABEL } from "@/lib/format";
 
 type P = { params: Promise<{ slug: string }> };
 
-// Rendered on first visit, then cached (ISR) until the CMS changes something.
-export const revalidate = 3600;
-export async function generateStaticParams() {
-  return [];
-}
-
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params;
   const [b, settings] = await Promise.all([getBreed(slug), getSettings()]);

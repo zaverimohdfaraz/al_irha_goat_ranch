@@ -6,8 +6,6 @@ import { getNavigation } from "@/lib/nav";
 import { JsonLd } from "@/components/site/JsonLd";
 import { businessJsonLd } from "@/lib/structured-data";
 
-export const revalidate = 3600; // CMS changes refresh instantly via revalidatePath; this is a safety net.
-
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [settings, nav] = await Promise.all([getSettings(), getNavigation()]);
   return (
