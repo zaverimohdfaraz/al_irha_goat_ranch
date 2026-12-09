@@ -235,11 +235,11 @@ export function MediaField({ label, hint, value, onChange, accept = "image" }: {
     <div>
       <span className="field-label">{label}</span>
       {value ? (
-        <div className="flex items-center gap-4 rounded-md border border-line bg-white p-2.5">
-          <Thumb m={value} className="size-20 shrink-0 overflow-hidden rounded" />
+        <div className="flex items-center gap-3 rounded-md border border-line bg-white p-2.5 sm:gap-4">
+          <Thumb m={value} className="size-16 shrink-0 sm:size-20 overflow-hidden rounded" />
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold">{value.fileName || value.alt || "Selected file"}</p>
-            <div className="mt-2 flex gap-2">
+            <div className="mt-2 flex flex-wrap gap-2">
               <button type="button" onClick={() => setOpen(true)} className="rounded border border-line px-2.5 py-1 text-xs font-semibold hover:bg-sand">Change</button>
               <button type="button" onClick={() => onChange(null)} className="rounded border border-line px-2.5 py-1 text-xs font-semibold text-sold hover:bg-red-50">Remove</button>
             </div>

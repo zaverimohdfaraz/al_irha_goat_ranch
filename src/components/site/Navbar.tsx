@@ -38,7 +38,7 @@ export function Navbar({ links, settings }: Props) {
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${solid ? "border-b border-line bg-white/95 backdrop-blur" : "bg-transparent"}`}>
       <nav className="section flex h-16 items-center justify-between sm:h-[72px]" aria-label="Main">
-        <Link href="/" className="shrink-0" aria-label={`${settings.siteName} home`}>
+        <Link href="/" className="min-w-0" aria-label={`${settings.siteName} home`}>
           <Logo settings={settings} tone={solid ? "dark" : "light"} size="sm" />
         </Link>
 

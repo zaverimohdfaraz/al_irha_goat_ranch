@@ -80,8 +80,8 @@ export function GoatCard({ goat, whatsapp, template, priority }: { goat: GoatDTO
 
       <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-[22px] leading-tight">{label}</h3>
-          <p className="shrink-0 pt-1 text-right text-[17px] font-bold">
+          <h3 className="min-w-0 font-display text-[22px] leading-tight">{label}</h3>
+          <p className="max-w-[45%] pt-1 text-right text-[17px] font-bold">
             {goat.showPrice && goat.price ? formatINR(goat.price) : <span className="font-type text-sm font-normal text-muted">Price on enquiry</span>}
           </p>
         </div>

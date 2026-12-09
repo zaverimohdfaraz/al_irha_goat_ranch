@@ -22,7 +22,7 @@ export default async function HomePage() {
     { n: count("sold"), label: "sold" },
   ];
   const mark = settings.logoLight?.url ?? "/brand/mark-white.png";
-  const wa = waLink(settings.whatsapp, `Hi, I found ${settings.siteName} on your website.`);
+  const wa = waLink(settings.whatsapp, `Hi, I found your number on ${settings.siteName} website.`);
   const heroMedia = home.heroVideo ?? home.heroImage;
 
   const contactBox = (

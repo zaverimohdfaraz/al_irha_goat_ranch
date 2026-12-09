@@ -5,7 +5,7 @@ import type { SettingsDTO } from "@/lib/types";
 /** Sticky Call / WhatsApp bar on phones (most visitors come from Instagram on mobile). */
 export function MobileBar({ settings }: { settings: SettingsDTO }) {
   const phone = settings.phones[0];
-  const wa = waLink(settings.whatsapp, `Hi, I found ${settings.siteName} on your website.`);
+  const wa = waLink(settings.whatsapp, `Hi, I found your number on ${settings.siteName} website.`);
   if (!phone && !wa) return null;
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-ink bg-white pb-[env(safe-area-inset-bottom)] sm:hidden">

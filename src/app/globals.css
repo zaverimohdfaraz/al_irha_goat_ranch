@@ -21,6 +21,13 @@
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body { @apply bg-white text-ink font-sans antialiased; }
+  /* Never let anything push the page sideways on phones (public site and CMS).
+     `clip` keeps sticky/fixed headers working; `hidden` is the fallback for older browsers. */
+  html, body { max-width: 100%; overflow-x: hidden; }
+  @supports (overflow: clip) { html, body { overflow-x: clip; } }
+  /* Long words and URLs wrap instead of widening the page, including with large phone text sizes. */
+  body { overflow-wrap: break-word; }
+  img, video, iframe, svg { max-width: 100%; }
   :focus-visible { outline: 2px solid var(--color-navy); outline-offset: 2px; }
   h1, h2, h3 { text-wrap: balance; }
 }

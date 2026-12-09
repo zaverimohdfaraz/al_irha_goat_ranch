@@ -90,18 +90,23 @@ export function Footer({ settings: s, links, more }: { settings: SettingsDTO; li
       <div className="border-t border-white/10">
         <div className="section flex flex-col gap-2 py-6 text-[13px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {s.siteName}. All rights reserved.</p>
-          <p className="sm:text-right">
+          <div className="relative sm:text-right">
             {s.footerNote && <span className="mr-3">{s.footerNote}</span>}
             Made by{" "}
-            <a
-              href="https://nexorasoln.com"
-              target="_blank"
-              rel="noopener"
-              className="font-semibold text-white/80 underline underline-offset-4 hover:text-white"
-            >
-              Nexora Solutions
-            </a>
-          </p>
+            <details className="group inline-block">
+              <summary className="cursor-pointer list-none font-semibold text-white/80 underline underline-offset-4 hover:text-white [&::-webkit-details-marker]:hidden">
+                Nexora Solutions
+              </summary>
+              <span className="absolute bottom-full left-0 z-10 mb-2 flex w-56 max-w-full flex-col overflow-hidden rounded-md border border-white/15 bg-navy-900 text-left text-[14px] shadow-xl sm:left-auto sm:right-0">
+                <a href="https://nexorasoln.com" target="_blank" rel="noopener" className="px-4 py-3 text-white hover:bg-white/10">
+                  Visit website
+                </a>
+                <a href="tel:+918928173115" className="border-t border-white/10 px-4 py-3 text-white hover:bg-white/10">
+                  Call 8928173115
+                </a>
+              </span>
+            </details>
+          </div>
         </div>
       </div>
     </footer>

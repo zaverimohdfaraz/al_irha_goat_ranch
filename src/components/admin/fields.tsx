@@ -56,7 +56,7 @@ export function Segmented<T extends string>({ label, value, onChange, options }:
   return (
     <div>
       <span className="field-label">{label}</span>
-      <div role="radiogroup" aria-label={label} className="inline-flex rounded-md border border-line bg-white p-0.5">
+      <div role="radiogroup" aria-label={label} className="inline-flex max-w-full flex-wrap rounded-md border border-line bg-white p-0.5">
         {options.map((o) => (
           <button key={o.value} type="button" role="radio" aria-checked={value === o.value} onClick={() => onChange(o.value)} className={`rounded px-3.5 py-1.5 text-sm font-semibold transition ${value === o.value ? "bg-ink text-white" : "text-muted hover:text-ink"}`}>
             {o.label}
@@ -207,9 +207,9 @@ export function MarkdownField({ label, hint, value, onChange, rows = 12 }: { lab
   ];
   return (
     <div>
-      <div className="mb-1.5 flex items-end justify-between gap-2">
+      <div className="mb-1.5 flex flex-wrap items-end justify-between gap-2">
         <label htmlFor={id} className="field-label !mb-0">{label}</label>
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1">
           {!preview && tools.map(([t, title, fn]) => (
             <button key={title} type="button" title={title} aria-label={title} onClick={fn} className="grid h-7 min-w-7 place-items-center rounded border border-line bg-white px-1.5 text-xs font-bold hover:bg-sand">{t}</button>
           ))}
